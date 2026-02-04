@@ -3,6 +3,18 @@ set -e
 
 echo "🚀 Deploying ArXiv Word Cloud to GitHub Pages..."
 
+# Save current branch
+ORIGINAL_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+# Cleanup function to restore branch on error
+cleanup() {
+    if [ "$(git rev-parse --abbrev-ref HEAD)" != "$ORIGINAL_BRANCH" ]; then
+        echo "⚠️  Restoring original branch..."
+        git checkout "$ORIGINAL_BRANCH" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT
+
 # 1. Ensure we're on master and committed
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 if [ "$CURRENT_BRANCH" != "master" ]; then
@@ -10,8 +22,9 @@ if [ "$CURRENT_BRANCH" != "master" ]; then
     exit 1
 fi
 
-if [ -n "$(git status --porcelain)" ]; then
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     echo "❌ Error: Working directory not clean. Commit changes first."
+    echo "Note: Untracked files are OK, but modified/staged files must be committed."
     exit 1
 fi
 
