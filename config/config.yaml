@@ -1,0 +1,128 @@
+# ArXiv Word Cloud Evolution - Master Configuration
+# Change time_range settings for testing vs production
+
+project:
+  name: "arxiv-wordcloud-evolution"
+  version: "1.0.0"
+  author: "Owen"
+
+data_collection:
+  categories:
+    - "cs.CV"
+    - "cs.RO"
+  
+  time_range:
+    # Full 10-year dataset: 2016-2026
+    start: "2016-01-01"
+    end: "2026-01-01"
+    interval_months: 6
+  
+  sampling:
+    papers_per_window: 1000
+    strategy: "citation_weighted"  # Options: uniform, citation_weighted, stratified
+    include_withdrawn: false
+  
+  arxiv_api:
+    rate_limit: 1.0  # Requests per second
+    max_retries: 3
+    page_size: 100
+  
+  citation_api:
+    enabled: false  # Disabled to avoid rate limiting during large fetches
+    provider: "semantic_scholar"
+    api_key: "${SEMANTIC_SCHOLAR_API_KEY}"  # From environment variable
+    cache_ttl_days: 30
+    batch_size: 100
+    rate_limit: 100  # Requests per 5 minutes
+
+preprocessing:
+  text_cleaning:
+    remove_latex: true
+    remove_html: true
+    normalize_unicode: true
+    lowercase: true
+  
+  tokenization:
+    model: "en_core_web_sm"
+    allowed_pos:
+      - "NOUN"
+      - "PROPN"
+      - "ADJ"
+      # VERB removed - filters out generic verbs like "show", "propose", "achieve"
+    min_token_length: 2
+  
+  ngrams:
+    max_n: 3  # Include trigrams (1-gram, 2-gram, 3-gram)
+    min_frequency: 5
+    handle_hyphens: true  # Treat "self-supervised" as bigram
+  
+  stopwords:
+    use_default: true
+    custom_file: "config/stopwords_custom.txt"
+  
+  acronym_resolution:
+    enabled: false  # Set to true for advanced merging
+    mapping_file: "config/acronym_mapping.json"
+
+analysis:
+  tfidf:
+    mode: "temporal"  # Options: standard, temporal, background
+    max_features: 5000
+    min_df: 8  # Aggressive: must appear in at least 8 documents
+    max_df: 0.35  # Aggressive: can't appear in more than 35% of documents
+    min_score: 0.0015  # Aggressive: drop low TF-IDF terms
+  
+  burst_detection:
+    enabled: true
+    threshold: 0.5  # 50% growth rate for "emerging"
+    decline_threshold: -0.3  # -30% for "declining"
+  
+  entropy:
+    enabled: true
+  
+  composite_score:
+    alpha: 0.6  # TF-IDF weight
+    beta: 0.3   # Burst weight
+    gamma: 0.1  # Entropy weight (applied as 1 - entropy)
+
+visualization:
+  wordcloud:
+    width: 1200
+    height: 800
+    max_words: 150
+    background_color: "white"
+    min_font_size: 10
+    max_font_size: 80
+    relative_scaling: 0.5
+  
+  colors:
+    low_score: "#3498db"   # Light blue
+    high_score: "#e74c3c"  # Dark red
+  
+  animation:
+    transition_duration_ms: 1000
+    easing: "cubic-in-out"
+
+output:
+  database_path: "data/raw/papers.db"
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  results_dir: "data/results"
+  web_data_dir: "web/assets/data"
+  formats:
+    - "json"
+    - "csv"
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/pipeline.log"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+
+# Quick test configuration override
+# Uncomment below for rapid testing
+# test_mode:
+#   time_range:
+#     start: "2023-01-01"
+#     end: "2024-01-01"
+#   sampling:
+#     papers_per_window: 100

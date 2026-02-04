@@ -1,0 +1,16 @@
+# Minimal gitignore for gh-pages branch
+# This branch only contains the web/ folder contents
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Allow all data files (needed for the site)
+# No ignores for assets/data/*.json

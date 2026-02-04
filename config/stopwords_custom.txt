@@ -1,0 +1,627 @@
+
+a
+about
+above
+# Academic boilerplate - more comprehensive
+achieve
+achieved
+achieves
+achieving
+# Additional bigrams and phrases to filter
+# Additional bigrams from analysis results
+additionally
+# Additional single words appearing in results
+# Add terms that are common but not meaningful for trend analysis
+after
+algorithm
+algorithms
+all
+allow
+allowed
+allowing
+allows
+also
+always
+among
+an
+analysis
+analyze
+analyzed
+analyzes
+analyzing
+and
+any
+application
+applied
+applies
+apply
+applying
+approach
+approaches
+are
+area
+are the
+art
+article
+as a
+as the
+as well
+at
+at the
+bad
+based
+be
+been
+before
+being
+below
+best
+better
+between
+both
+but
+by
+by a
+by the
+can
+can also
+can be
+case
+cases
+citation
+cite
+cited
+# Common but uninformative terms
+# Common verbs
+community
+compare
+compared
+compares
+comparing
+comparison
+conference
+# Connectors and filler words
+consider
+considered
+considering
+considers
+context
+contribution
+contributions
+could
+data
+dataset
+datasets
+demonstrate
+demonstrated
+demonstrates
+demonstrating
+develop
+developed
+developing
+development
+develops
+did
+different
+do
+does
+# Domain-specific stopwords for academic papers
+during
+each
+effective
+effectively
+efficient
+efficiently
+eight
+else
+enable
+enabled
+enables
+enabling
+end
+ends
+# English function words and grammar
+especially
+evaluate
+evaluated
+evaluates
+evaluating
+evaluation
+even
+every
+example
+examples
+existing
+experiment
+experimental
+experimentally
+experiments
+few
+field
+fifth
+figure
+figures
+finally
+first
+five
+for
+for a
+form
+forms
+for the
+four
+fourth
+framework
+frameworks
+from
+from a
+from the
+furthermore
+general
+generally
+# Generic academic terms
+# Generic adjectives
+given
+goal
+goals
+good
+had
+has
+has been
+have
+have been
+hence
+high
+how
+however
+hundred
+if
+important
+improve
+improved
+improvement
+improves
+improving
+in
+in addition
+in order
+in particular
+instead
+in the
+in this
+into
+introduce
+introduced
+introduces
+introducing
+is
+is a
+issue
+issues
+is the
+it
+its
+journal
+just
+large
+less than
+level
+levels
+literature
+low
+main
+many
+may
+may also
+may be
+method
+methods
+might
+million
+model
+modeled
+modeling
+models
+more
+moreover
+more than
+most
+much
+multiple
+must
+need
+needs
+never
+new
+nine
+not
+novel
+number
+numbers
+# Numbers and measurements
+obtain
+obtained
+obtaining
+obtains
+of
+of a
+often
+of the
+on
+one
+only
+on the
+or
+order
+other
+our
+our approach
+our method
+our model
+ours
+over
+overall
+overview
+paper
+papers
+part
+particular
+particularly
+parts
+perform
+performance
+performed
+performing
+performs
+point
+points
+present
+presented
+presenting
+presents
+previous
+prior
+problem
+problems
+process
+processes
+# Pronouns and demonstratives
+propose
+proposed
+proposes
+provide
+provided
+provides
+providing
+publication
+range
+ranges
+rate
+rates
+rather
+recent
+reference
+related
+require
+required
+requires
+requiring
+research
+respectively
+result
+results
+review
+same
+second
+section
+sections
+set
+sets
+seven
+several
+should
+show
+showed
+shown
+shows
+significant
+significantly
+similar
+six
+size
+sizes
+small
+solution
+solutions
+some
+sometimes
+specific
+specifically
+state
+state of
+states
+step
+steps
+still
+studied
+studies
+study
+studying
+such
+such as
+such that
+survey
+table
+tables
+task
+tasks
+technique
+techniques
+ten
+than
+that
+the
+the art
+their
+theirs
+them
+then
+there
+therefore
+these
+they
+third
+this
+this paper
+this work
+those
+thousand
+three
+through
+thus
+time
+times
+to
+to a
+to be
+to the
+two
+type
+types
+typically
+under
+us
+use
+used
+uses
+using
+usually
+value
+values
+various
+very
+was
+way
+ways
+we
+we demonstrate
+well
+we present
+we propose
+were
+we show
+what
+when
+where
+which
+who
+whom
+whose
+why
+will
+with
+with a
+with an
+with the
+work
+worked
+working
+works
+worse
+worst
+would
+yet
+
+# Additional common English words and phrases
+as as
+within
+without
+between
+among
+via
+per
+upon
+thus
+therefore
+whereas
+whereby
+wherein
+whilst
+although
+though
+addition
+as
+less
+
+# User-requested stopwords (2026-02-03)
+together
+since
+including
+while
+makes
+built
+due
+non
+move
+lower
+higher
+called
+known
+desired
+changing
+further
+next
+here
+faster
+water
+amount
+tip
+internal
+absolute
+tedious
+incomplete
+flat
+smart
+status
+run
+descent
+extra
+version
+tune
+today
+timing
+crucial role
+support
+impossible
+base
+wild
+suited
+loss
+key idea
+subject
+date
+expressive
+matter
+pass
+et al
+like
+idea
+unnecessary
+drop
+peak
+white
+corrupted
+across
+ablation
+
+# Additional stopwords from results review (2026-02-03)
+reduce
+out
+train
+hand
+address
+exploit
+fully
+following
+towards
+able
+make
+highly
+world
+joint
+optimal
+scales
+modified
+driven
+spaces
+wing
+localisation
+maps
+outperforms
+collected
+performances
+learn
+input
+baselines
+real
+ct images
+net
+samples
+instances
+machine
+users
+crowd
+information
+filters
+landmarks
+layer
+patches
+structure
+al
+crucial
+ct
+et
+key
+role
+
+# User-requested stopwords (2026-02-03 batch 2)
+because
+widely
+top
+back
+along
+leads
+another
+learns
+available
+manually
+recently
+insights
+usage
+direct
+finding
+testing
+project page
+abundant
+scope
+excel
+sourced
+enhanced
+iii
+refined
+respective
+frequent
+intuitive
+wise
+box
+late
+carerepository
+leader
+own
+take
+find
+overcome
+fail
+full
+
+# User-requested stopwords (2026-02-03 batch 3)
+aims
+target
+explicitly
+either
+inspired
+consists
+accurately
+utilize
+actual
+off
+focus
+aim
+skip
+leverage
+train
+trained
+false
+likely
+sized
+solve

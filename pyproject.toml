@@ -1,0 +1,152 @@
+[project]
+name = "arxiv-word-cloud-evolution"
+version = "1.0.0"
+description = "Interactive visualization of research term evolution on ArXiv (cs.CV and cs.RO) from 2016-2026"
+authors = [
+    {name = "ArXiv Word Cloud Team"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["arxiv", "word-cloud", "research-trends", "nlp", "visualization"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+dependencies = [
+    # Core scientific computing
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "scipy==1.14.1",
+    
+    # Machine learning & NLP
+    "scikit-learn==1.5.2",
+    "spacy==3.8.2",
+    "nltk==3.9.1",
+    "sentence-transformers==3.3.1",
+    
+    # ArXiv API & data fetching
+    "arxiv==2.1.3",
+    "requests==2.32.3",
+    
+    # Visualization
+    "wordcloud==1.9.3",
+    "matplotlib==3.9.2",
+    "networkx==3.4.2",
+    
+    # Data storage & serialization
+    "pyarrow==18.1.0",
+    "pyyaml==6.0.2",
+    
+    # Utilities
+    "tqdm==4.67.1",
+    "loguru==0.7.3",
+    "joblib==1.4.2",
+    "tenacity==9.0.0",
+    "python-dateutil==2.9.0",
+    "cachetools==5.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-cov==6.0.0",
+    "ipykernel==6.29.5",
+    "black==24.10.0",
+    "ruff==0.8.4",
+    "mypy==1.13.0",
+]
+
+[project.scripts]
+arxiv-wordcloud = "scripts.run_pipeline:main"
+arxiv-update = "scripts.update_latest:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = {find = {where = ["."], include = ["src*"]}}
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.json", "*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--verbose",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | \.tox
+  | build
+  | dist
+  | __pycache__
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+    "B008",  # do not perform function calls in argument defaults
+    "C901",  # too complex
+]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+follow_imports = "normal"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "arxiv.*",
+    "wordcloud.*",
+    "spacy.*",
+    "sklearn.*",
+    "scipy.*",
+]
+ignore_missing_imports = true

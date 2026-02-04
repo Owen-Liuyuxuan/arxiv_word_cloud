@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv Word Cloud Evolution (2016-2026)</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.min.js"></script>
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">ArXiv Word Cloud Evolution</h1>
+                <p class="subtitle">Tracking Research Terminology in Computer Vision & Robotics (2016-2026)</p>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Category Tabs -->
+            <div class="category-tabs" id="category-tabs">
+                <button class="tab-btn active" data-category="cv">
+                    <span class="tab-icon">👁️</span>
+                    <span class="tab-label">Computer Vision</span>
+                    <span class="tab-code">cs.CV</span>
+                </button>
+                <button class="tab-btn" data-category="ro">
+                    <span class="tab-icon">🤖</span>
+                    <span class="tab-label">Robotics</span>
+                    <span class="tab-code">cs.RO</span>
+                </button>
+            </div>
+            
+            <!-- Word Cloud Container -->
+            <div class="wordcloud-wrapper">
+                <div class="wordcloud-container" id="wordcloud-container">
+                    <div class="wordcloud-canvas" id="wordcloud-cv"></div>
+                    <div class="wordcloud-canvas hidden" id="wordcloud-ro"></div>
+                    
+                    <!-- Loading Indicator -->
+                    <div class="loading-overlay" id="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading word cloud data...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <div class="timeline-header">
+                    <h3>Timeline</h3>
+                    <div class="current-period" id="current-period">
+                        <span class="period-label">2020 H1</span>
+                        <span class="period-papers">1,000 papers</span>
+                    </div>
+                </div>
+                <div class="timeline-container" id="timeline"></div>
+                <div class="timeline-controls">
+                    <button class="control-btn" id="btn-prev" title="Previous Period">◀</button>
+                    <button class="control-btn" id="btn-play" title="Play Animation">▶</button>
+                    <button class="control-btn" id="btn-next" title="Next Period">▶</button>
+                </div>
+            </div>
+            
+            <!-- Statistics Panel -->
+            <div class="stats-panel" id="stats-panel">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-papers">-</div>
+                    <div class="stat-label">Papers Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-terms">-</div>
+                    <div class="stat-label">Unique Terms</div>
+                </div>
+                <div class="stat-card emerging">
+                    <div class="stat-value" id="stat-emerging">-</div>
+                    <div class="stat-label">Top Emerging</div>
+                </div>
+                <div class="stat-card declining">
+                    <div class="stat-value" id="stat-declining">-</div>
+                    <div class="stat-label">Top Declining</div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Word Detail Modal -->
+        <div class="modal" id="word-modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close">&times;</button>
+                <h2 class="modal-title" id="modal-term">Term</h2>
+                <div class="modal-body">
+                    <div class="evolution-chart" id="evolution-chart"></div>
+                    <div class="term-stats" id="term-stats">
+                        <div class="term-stat">
+                            <span class="label">First Appearance:</span>
+                            <span class="value" id="term-first">-</span>
+                        </div>
+                        <div class="term-stat">
+                            <span class="label">Peak Period:</span>
+                            <span class="value" id="term-peak">-</span>
+                        </div>
+                        <div class="term-stat">
+                            <span class="label">Total Growth:</span>
+                            <span class="value" id="term-growth">-</span>
+                        </div>
+                        <div class="term-stat">
+                            <span class="label">Category:</span>
+                            <span class="value" id="term-category">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p id="footer-info">Loading...</p>
+                <p>Data source: <a href="https://arxiv.org" target="_blank">ArXiv</a> | 
+                   <a href="https://github.com/Owen-Liuyuxuan/arxiv_word_cloud" target="_blank">View Source</a></p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
